@@ -1,4 +1,4 @@
-import hello from "hello.html"
+import html from "./table.html"
 
 export default {
    async fetch(request, env, ctx) {
@@ -26,11 +26,11 @@ function escapeHtml(unsafe) {
 }
 
 async function htmlMaker() {
-   var hello2 = hello.replace("${rows}", `
+   var htmlNew = html.replace("${rows}", `
 <tr>
    <td>Tamriel</td>
-   <td class = "num">56</td>
+   <td class = "num">57</td>
 </tr>`)
-   return new Response(hello2,  
-      {headers: {"Content-Type": "text/html; charset=utf-8"}});
+   return new Response(htmlNew,  
+      {headers: {"Content-ddType": "text/html; charset=utf-8"}});
 }
