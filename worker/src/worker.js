@@ -1,0 +1,36 @@
+import hello from "hello.html"
+
+export default {
+   async fetch(request, env, ctx) {
+      if (request.method === "POST") {
+         await request.text().then(gotId);
+         return new Response(null, 
+            {status: 204, headers: {"Access-Control-Allow-Origin": "*"}});
+      }
+
+      return htmlMaker();
+   }
+};
+
+async function gotId(Id) {
+   console.log(escapeHtml(Id));
+}
+
+function escapeHtml(unsafe) {
+   return unsafe
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+}
+
+async function htmlMaker() {
+   var hello2 = hello.replace("${rows}", `
+<tr>
+   <td>Tamriel</td>
+   <td class = "num">55</td>
+</tr>`)
+   return new Response(hello2,  
+      {headers: {"Content-Type": "text/html; charset=utf-8"}});
+}
