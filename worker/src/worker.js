@@ -29,7 +29,7 @@ async function htmlMaker() {
    var hello2 = hello.replace("${rows}", `
 <tr>
    <td>Tamriel</td>
-   <td class = "num">55</td>
+   <td class = "num">56</td>
 </tr>`)
    return new Response(hello2,  
       {headers: {"Content-Type": "text/html; charset=utf-8"}});
