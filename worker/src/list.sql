@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS "visits"(
+   "siteid" TEXT PRIMARY KEY, 
+   "visits" INT DEFAULT 1
+) STRICT;
+
+SELECT * FROM "visits" ORDER BY "siteid" COLLATE NOCASE

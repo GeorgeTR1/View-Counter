@@ -7,6 +7,7 @@ import (
    "strconv"
    "bytes"
    "time"
+   "io"
 )
 
 func main() {
@@ -45,8 +46,15 @@ func run() error {
    if err != nil {
       return err
    }
+   defer resp.Body.Close()
+   
    os.Stdout.WriteString(resp.Status + "\n")
-   resp.Body.Close()
+   _, err = io.Copy(os.Stdout, resp.Body)
+   if err != nil {
+      return err
+   }
+   
+   os.Stdout.WriteString("\n");
    
    return nil
 }
