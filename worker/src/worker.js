@@ -31,6 +31,10 @@ export default {
          
          return new Response(null, {status: 204, headers: headers});
       }
+      
+      if (new URL(request.url).pathname !== '/') {
+         return new Response("404 not found\n", {status: 404});
+      }
 
       var rows = "";
       var results;
