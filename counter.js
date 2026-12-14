@@ -13,7 +13,7 @@
    
    var req = new XMLHttpRequest();
    // URL is deployment of code here: https://github.com/GeorgeTR1/View-Counter/tree/main/worker/src
-   req.open("POST", "http://127.0.0.1:8787");
+   req.open("POST", "https://view-counter.georgetr1.workers.dev/");
    var timeOutId = -1;
    
    req.onerror = function() {
