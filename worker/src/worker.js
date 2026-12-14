@@ -15,7 +15,7 @@ export default {
             id += d.decode(chunk);
          }
          
-         if (id.length == 0) {
+         if (id.length === 0) {
             return new Response("Request body was empty\n", 
                {status: 400, headers: headers});
          }
@@ -49,10 +49,10 @@ export default {
       }
       
       for (var row of results) {
-         if (row.siteid == undefined) {
+         if (row.siteid === undefined) {
             return dbErr("siteid undefined in row");
          }
-         if (row.visits == undefined) {
+         if (row.visits === undefined) {
             return dbErr("visits undefined in row");
          }
          rows += `
