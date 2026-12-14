@@ -32,5 +32,5 @@ async function htmlMaker() {
    <td class = "num">57</td>
 </tr>`)
    return new Response(htmlNew,  
-      {headers: {"Content-ddType": "text/html; charset=utf-8"}});
+      {headers: {"Content-Type": "text/html; charset=utf-8"}});
 }
