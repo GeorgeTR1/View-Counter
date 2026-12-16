@@ -57,8 +57,8 @@ export default {
          }
          rows += `
 <tr>
-   <td>${escapeHtml(row.siteid)}</td>
-   <td class = "num">${row.visits}</td>
+  <td>${escapeHtml(row.siteid)}</td>
+  <td class = "num">${row.visits}</td>
 </tr>`
       }
       
